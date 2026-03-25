@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Burnout Test</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            background: #250144;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .welcome-screen {
+            padding: 50px 20px;
+        }
+
+        .welcome-screen img {
+            width: 250px;
+        }
+
+        .container {
+            background: white;
+            color: black;
+            padding: 20px;
+            width: 300px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px #ccc;
+        }
+
+        .step {
+            display: none;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px;
+            width: 100%;
+            border: none;
+            background: #6a5acd;
+            color: white;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Welcome Screen -->
+    <div class="welcome-screen" id="welcome">
+        <img src="Assets\photo1.png" alt="Burnout Icon">
+        <h1>Burnout Test</h1>
+        <p>This test helps you check your burnout level with simple questions.</p>
+        <button onclick="startTest()">Start Test</button>
+    </div>
+
+    <!-- Questions Container -->
+    <div class="container" id="questionsContainer" style="display:none;">
+
+        <!-- Question 1 -->
+        <div class="step">
+            <p>1. Do you feel tired even after resting?</p>
+            <input type="radio" name="q1" value="1"> Yes
+            <input type="radio" name="q1" value="0"> No
+            <button onclick="nextStep(0)">Next</button>
+        </div>
+
+        <!-- Question 2 -->
+        <div class="step">
+            <p>2. Do you feel stressed often?</p>
+            <input type="radio" name="q2" value="1"> Yes
+            <input type="radio" name="q2" value="0"> No
+            <button onclick="nextStep(1)">Next</button>
+        </div>
+
+        <!-- Question 3 -->
+        <div class="step">
+            <p>3. Do you find it hard to concentrate?</p>
+            <input type="radio" name="q3" value="1"> Yes
+            <input type="radio" name="q3" value="0"> No
+            <button onclick="nextStep(2)">Next</button>
+        </div>
+
+        <!-- Question 4 -->
+        <div class="step">
+            <p>4. Do you feel unmotivated at work?</p>
+            <input type="radio" name="q4" value="1"> Yes
+            <input type="radio" name="q4" value="0"> No
+            <button onclick="nextStep(3)">Next</button>
+        </div>
+
+        <!-- Question 5 -->
+        <div class="step">
+            <p>5. Do you feel frustrated easily?</p>
+            <input type="radio" name="q5" value="1"> Yes
+            <input type="radio" name="q5" value="0"> No
+            <button onclick="nextStep(4)">Next</button>
+        </div>
+
+        <!-- Question 6 -->
+        <div class="step">
+            <p>6. Do you feel you have too much work?</p>
+            <input type="radio" name="q6" value="1"> Yes
+            <input type="radio" name="q6" value="0"> No
+            <button onclick="nextStep(5)">Next</button>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="step">
+            <p>7. Do you feel anxious about work?</p>
+            <input type="radio" name="q7" value="1"> Yes
+            <input type="radio" name="q7" value="0"> No
+            <button onclick="nextStep(6)">Next</button>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="step">
+            <p>8. Do you feel your job is affecting your health?</p>
+            <input type="radio" name="q8" value="1"> Yes
+            <input type="radio" name="q8" value="0"> No
+            <button onclick="nextStep(7)">Next</button>
+        </div>
+
+        <!-- Question 9 -->
+        <div class="step">
+            <p>9. Do you feel your efforts are not appreciated?</p>
+            <input type="radio" name="q9" value="1"> Yes
+            <input type="radio" name="q9" value="0"> No
+            <button onclick="nextStep(8)">Next</button>
+        </div>
+
+        <!-- Question 10 -->
+        <div class="step">
+            <p>10. Do you feel burned out from work?</p>
+            <input type="radio" name="q10" value="1"> Yes
+            <input type="radio" name="q10" value="0"> No
+            <button onclick="showResult()">Finish</button>
+        </div>
+
+    </div>
+
+    <script>
+        let steps = document.querySelectorAll(".step");// get all question steps
+
+        // Hide all steps initially
+        steps.forEach(step => step.style.display = "none");
+
+        // Start Test
+        function startTest() {
+            document.getElementById("welcome").style.display = "none"; //hide welcome screen
+            document.getElementById("questionsContainer").style.display = "block"; // show questions container
+            steps[0].style.display = "block"; // show first question
+        }
+
+        // Next Question
+        function nextStep(current) {// current is the index of the current question
+            let radios = steps[current].querySelector("input:checked");// check if an answer is selected
+            if (!radios) {// if no answer is selected, show alert and do not proceed
+                alert("Please answer the question!");
+                return;
+            }
+            steps[current].style.display = "none";// hide current question
+            steps[current + 1].style.display = "block";// show next question
+        }
+
+        // Show Result
+        function showResult() {
+            let score = 0;
+            let answers = document.querySelectorAll("input:checked");// get all checked answers
+            answers.forEach(a => score += parseInt(a.value));// calculate score
+
+            let resultText = "";
+            let advice = "";
+
+            if (score <= 3) {
+                resultText = "Low burnout 😊";
+                advice = "Keep up your good habits and maintain balance!";
+            } else if (score <= 7) {
+                resultText = "Moderate burnout ⚠️";
+                advice = "Try to take short breaks, relax, and manage your workload better.";
+            } else {
+                resultText = "High burnout 🔥";
+                advice = "It's important to rest, talk to someone you trust, and seek professional help if needed.";
+            }
+
+            document.querySelector(".container").innerHTML =
+                "<h2>Result</h2><h3>" + resultText + "</h3>" +
+                "<p style='margin-top:15px;'>" + advice + "</p>";
+        }
+    </script>
+
+</body>
+
+</html>
